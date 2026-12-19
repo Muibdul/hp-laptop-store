@@ -1,0 +1,3 @@
+soultechdev24_db_user
+MaDJwXWdotUAOqU1
+mongodb+srv://soultechdev24_db_user:MaDJwXWdotUAOqU1@cluster0.7w0im2f.mongodb.net/
