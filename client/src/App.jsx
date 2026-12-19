@@ -1,7 +1,18 @@
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import NotFound from "./pages/NotFound";
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900">
-      <h1 className="text-3xl font-bold text-white">HP Laptop Store</h1>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products />} />
+        {/* Layer 5: /products/:slug, /cart */}
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }

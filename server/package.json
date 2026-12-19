@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
-    "start": "node index.js"
+    "start": "node index.js",
+    "seed": "node seed/seed.js",
+    "admin": "node seed/createAdmin.js"
   },
   "keywords": [],
   "type": "module",
