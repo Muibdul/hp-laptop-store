@@ -1,5 +1,5 @@
 import Product from "../models/Product.js";
-
+import asyncHandler from "../utils/asyncHandler.js";
 const slugify = (text) =>
   text
     .toLowerCase()
@@ -83,27 +83,40 @@ export const getProductBySlug = async (req, res) => {
 };
 
 // POST /api/products   (admin only, protected in Layer 3)
-export const createProduct = async (req, res) => {
-  const data = { ...req.body };
-  if (!data.slug && data.name) data.slug = slugify(data.name);
+const ALLOWED_FIELDS = [
+  "name", "slug", "series", "description", "price", "stock", "images", "featured", "specs",
+];
+
+const pickFields = (body) =>
+  Object.fromEntries(
+    ALLOWED_FIELDS.filter((key) => body[key] !== undefined).map((key) => [key, body[key]])
+  );
+
+// POST /api/products   (admin only)
+export const createProduct = asyncHandler(async (req, res) => {
+  const data = pickFields(req.body);
+  data.slug = slugify(String(data.slug || data.name || ""));
 
   const product = await Product.create(data);
   res.status(201).json(product);
-};
+});
 
-// PUT /api/products/:id   (admin only, protected in Layer 3)
-export const updateProduct = async (req, res) => {
-  const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+// PUT /api/products/:id   (admin only)
+export const updateProduct = asyncHandler(async (req, res) => {
+  const data = pickFields(req.body);
+  delete data.slug; // keep existing links working
+
+  const product = await Product.findByIdAndUpdate(req.params.id, data, {
+    returnDocument: "after",
     runValidators: true,
   });
   if (!product) return res.status(404).json({ message: "Product not found" });
   res.json(product);
-};
+});
 
-// DELETE /api/products/:id   (admin only, protected in Layer 3)
-export const deleteProduct = async (req, res) => {
+// DELETE /api/products/:id   (admin only)
+export const deleteProduct = asyncHandler(async (req, res) => {
   const product = await Product.findByIdAndDelete(req.params.id);
   if (!product) return res.status(404).json({ message: "Product not found" });
   res.json({ message: "Product deleted" });
-};
+});

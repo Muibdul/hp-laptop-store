@@ -39,7 +39,7 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "paid", "failed"],
       default: "pending",
     },
-    paymentReference: { type: String },
+    paymentReference: { type: String, index: true },
     paidAt: Date,
 
     status: {

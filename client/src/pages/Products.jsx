@@ -4,6 +4,8 @@ import api from "../api/axios";
 import ProductCard from "../components/ProductCard";
 import FilterPanel from "../components/FilterPanel";
 import Pagination from "../components/Pagination";
+import Reveal from "../components/Reveal";
+import usePageTitle from "../hooks/usePageTitle"
 
 const FILTER_KEYS = ["series", "minPrice", "maxPrice", "minRam", "minStorage", "search"];
 const EMPTY = { products: [], page: 1, pages: 1, total: 0 };
@@ -11,6 +13,8 @@ const EMPTY = { products: [], page: 1, pages: 1, total: 0 };
 export default function Products() {
   const [params, setParams] = useSearchParams();
   const [showFilters, setShowFilters] = useState(false);
+  
+  usePageTitle("Laptops");
 
   // The result remembers which query it belongs to.
   // If it doesn't match the current query, we are still loading.
@@ -66,7 +70,10 @@ export default function Products() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <h1 className="text-2xl font-bold">HP Laptops</h1>
+      <Reveal>
+        <h1 className="text-3xl font-extrabold">HP Laptops</h1>
+        <p className="mt-1 text-sm text-slate-500">Find the right machine for work, school or play.</p>
+      </Reveal>
 
       {/* Search: the key resets the box when the URL's search value changes */}
       <form key={params.get("search") || ""} onSubmit={onSearch} className="mt-4 flex gap-2">
@@ -75,9 +82,9 @@ export default function Products() {
           name="search"
           defaultValue={params.get("search") || ""}
           placeholder="Search laptops, e.g. EliteBook"
-          className="flex-1 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm focus:border-blue-500 focus:outline-none"
+          className="flex-1 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm focus:border-hp focus:outline-none focus:ring-2 focus:ring-hp/20"
         />
-        <button className="rounded-md bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-500">
+        <button className="rounded-full bg-hp px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-hp-dark">
           Search
         </button>
       </form>
@@ -105,7 +112,7 @@ export default function Products() {
             <select
               value={params.get("sort") || "newest"}
               onChange={(e) => updateParams({ sort: e.target.value })}
-              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-hp focus:outline-none"
             >
               <option value="newest">Newest</option>
               <option value="price-asc">Price: low to high</option>
@@ -131,7 +138,7 @@ export default function Products() {
           {!error && !loading && data.products.length === 0 && (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
               <p className="font-medium">No laptops match your filters</p>
-              <button onClick={clearAll} className="mt-2 text-sm text-blue-600 hover:underline">
+              <button onClick={clearAll} className="mt-2 text-sm text-hp hover:underline">
                 Clear filters
               </button>
             </div>
@@ -140,8 +147,10 @@ export default function Products() {
           {!error && !loading && data.products.length > 0 && (
             <>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {data.products.map((p) => (
-                  <ProductCard key={p._id} product={p} />
+                {data.products.map((p, i) => (
+                  <Reveal key={p._id} delay={(i % 3) * 0.08} className="h-full">
+                    <ProductCard product={p} />
+                  </Reveal>
                 ))}
               </div>
               <Pagination page={data.page} pages={data.pages} onChange={goToPage} />
