@@ -4,8 +4,8 @@ A full-stack e-commerce store for HP laptops, built end to end: product catalogu
 
 > **Demo project.** It is not affiliated with or endorsed by HP Inc. HP names and product photos belong to their owners and are used here for portfolio purposes only. Payments run in **Paystack test mode**, so no real money moves.
 
-**Live demo:** https://YOUR-SITE.vercel.app
-**API health check:** https://YOUR-API.onrender.com/api/health
+**Live demo:** https://hp-laptop-store.vercel.app
+**API health check:** https://hp-laptop-store.vercel.app/api/health
 
 > The API runs on a free host that sleeps after a period of inactivity, so the **first load can take up to a minute**. After that it is fast.
 
@@ -89,7 +89,7 @@ A full-stack e-commerce store for HP laptops, built end to end: product catalogu
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/hp-laptop-store.git
+git clone https://github.com/muibdul/hp-laptop-store.git
 cd hp-laptop-store
 
 cd server && npm install
