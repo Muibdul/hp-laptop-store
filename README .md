@@ -25,7 +25,7 @@ A full-stack e-commerce store for HP laptops, built end to end: product catalogu
 
 | Admin dashboard | Admin product form | Admin edith product | Admin orders form |
 |---|---|
-| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Admin product form](docs/screenshots/admin-product-form.jpg) | ![Admin edith product](docs/screenshots/admin-edith-product-1.jpg) (docs/screenshots/admin-edith-product-2.jpg) | ![Admin orders form](docs/screenshots/admin-orders-product.jpg)
+| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Admin product form](docs/screenshots/admin-product-form.jpg) | ![Admin edith product1](docs/screenshots/admin-edith-product-1.jpg) |![Admin edith product2](docs/screenshots/admin-edith-product-2.jpg) | ![Admin orders form](docs/screenshots/admin-orders-form.jpg)
 
 | Mobile |
 |---|
